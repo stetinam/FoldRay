@@ -85,11 +85,37 @@ export function isSmallScreen(view = (typeof window !== 'undefined' ? window : u
   return width < SMALL_SCREEN_MIN_WIDTH || height < SMALL_SCREEN_MIN_HEIGHT;
 }
 
+/*
+  A phone or a small tablet: touch-first, with a screen that cannot hold the layout either way round.
+  `src/main.js` sends one to the website at load. A small *window* is told instead, because it can
+  grow. `pointer: coarse` is load-bearing: headless Chrome reports an 800x600 screen whatever its
+  window (measured 2026-11-22, Linux and Windows), so a size test alone turns every driver away. The
+  website keeps a copy of this test, to tell such a device rather than link it here.
+*/
+export function isSmallDevice(view = (typeof window !== 'undefined' ? window : undefined)) {
+  if (view?.matchMedia?.('(pointer: coarse)')?.matches !== true) return false;
+  const width = view.screen?.width;
+  const height = view.screen?.height;
+  if (!Number.isFinite(width) || !Number.isFinite(height)) return false;
+  return Math.max(width, height) < SMALL_SCREEN_MIN_WIDTH || Math.min(width, height) < SMALL_SCREEN_MIN_HEIGHT;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function buildSiteLinks() {
+  const nav = el('nav', 'opening-screen-site');
+  nav.setAttribute('aria-label', 'The FoldRay website');
+  for (const [label, href] of SITE_LINKS) {
+    const link = el('a', undefined, label);
+    link.href = href;
+    nav.append(link);
+  }
+  return nav;
 }
 
 function buildAccessionField({ caption, placeholder, buttonLabel, maxLength }) {
@@ -135,7 +161,7 @@ export function initOpeningScreen({
   const structureInput = doc.querySelector('#structure-file');
   if (!pdbForm || !pdbInput || !alphafoldForm || !alphafoldInput || !structureInput || !routeFile) {
     return {
-      show() {}, hide() {}, isOpen: () => false, onStructureLoaded() {}, destroy() {},
+      show() {}, hide() {}, isOpen: () => false, onStructureLoaded() {}, noteShareLink() {}, destroy() {},
     };
   }
 
@@ -153,6 +179,13 @@ export function initOpeningScreen({
         + 'desktop, or make this window larger.',
     ),
   );
+  const shareLinkNote = el(
+    'p',
+    'opening-screen-note opening-screen-share-note',
+    'This is a FoldRay share link. Open it on a computer to see its picture.',
+  );
+  shareLinkNote.hidden = true;
+  smallScreenPanel.append(shareLinkNote, buildSiteLinks());
   smallScreen.append(smallScreenPanel);
   doc.body.append(smallScreen);
 
@@ -236,13 +269,7 @@ export function initOpeningScreen({
   lineup.alt = '';
   lineup.width = 328;
   lineup.height = 120;
-  const siteLinks = el('nav', 'opening-screen-site');
-  siteLinks.setAttribute('aria-label', 'The FoldRay website');
-  for (const [label, href] of SITE_LINKS) {
-    const link = el('a', undefined, label);
-    link.href = href;
-    siteLinks.append(link);
-  }
+  const siteLinks = buildSiteLinks();
   // The wordmark and the release stand in the line-up's empty sky, as the wordmark does on the site.
   const brand = el('div', 'opening-screen-brand');
   brand.append(wordmarkLink, el('span', 'opening-screen-version', `${APP_CHANNEL} ${APP_VERSION}`));
@@ -323,6 +350,10 @@ export function initOpeningScreen({
       // Its whole job: the one decision this screen owns has been made, so it gets out of the way
       // of the Mol* preview that has the structure in it. Nothing is rendered on the way out.
       setOpen(false);
+    },
+    // A share link this device cannot open stays on the address bar, which is how it reaches one.
+    noteShareLink() {
+      shareLinkNote.hidden = false;
     },
     destroy() {
       win?.removeEventListener?.('resize', syncVisibility);

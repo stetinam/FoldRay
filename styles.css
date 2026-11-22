@@ -5537,6 +5537,22 @@ button.chain-shortcut[aria-pressed="mixed"] {
   text-align: center;
 }
 
+.opening-screen-small-panel .opening-screen-share-note {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+/* The way out, so the notice is never a dead end. */
+.opening-screen-small-panel .opening-screen-site {
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.opening-screen-small-panel .opening-screen-site a {
+  padding: 0 14px;
+}
+
 /*
   **There is no `.reopen-opening-screen`**, and no top-bar button for it. Same rule as the tile and
   samples classes above: a rule for markup nothing builds reads as coverage.
@@ -5811,11 +5827,13 @@ button.chain-shortcut[aria-pressed="mixed"] {
 }
 
 /*
-  The top bar's three links: the feedback form, the render-submission form, and the website's
-  Licence & Attributions page. The last is due from the first build rather than at launch, because a
-  renderer that works is exactly when it stops being noticed.
+  The top bar's links: the feedback form (twice: Report this shows only beside a failure), the
+  render-submission form, and the website's Licence & Attributions page. The last is due from the
+  first build rather than at launch, because a renderer that works is exactly when it stops being
+  noticed.
 */
 #feedback-link,
+#report-link,
 #submit-link,
 #licence-link {
   display: inline-flex;
@@ -5833,6 +5851,7 @@ button.chain-shortcut[aria-pressed="mixed"] {
 }
 
 #feedback-link:hover,
+#report-link:hover,
 #submit-link:hover,
 #licence-link:hover {
   border-color: #3b4353;
@@ -5840,8 +5859,19 @@ button.chain-shortcut[aria-pressed="mixed"] {
 }
 
 #feedback-link:focus-visible,
+#report-link:focus-visible,
 #submit-link:focus-visible,
 #licence-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+#report-link {
+  flex: none;
+  margin-left: 8px;
+}
+
+/* The id rule's display would otherwise beat the browser's own [hidden]. */
+#report-link[hidden] {
+  display: none;
 }

@@ -47,7 +47,7 @@ Then open <http://localhost:5173>.
 If you used [FoldRay](https://www.foldray.org) for your protein visualisation, consider citing:
 
 ```text
-Stetina, M. (2026). FoldRay (beta 0.1.0) [Computer software]. https://www.foldray.org
+Stetina, M. (2026). FoldRay (Version 0.1.0) [Computer software]. https://www.foldray.org. https://doi.org/10.5281/zenodo.24447364
 ```
 
 ## Disclaimer

@@ -127,7 +127,7 @@ import {
 } from './secondary-structure.js';
 import { nucleicBaseLabel } from './color.js';
 import { initStyles } from './styles-strip.js';
-import { initOpeningScreen } from './opening-screen.js';
+import { initOpeningScreen, isSmallDevice } from './opening-screen.js';
 import { STYLE_BASELINE, STYLE_CATALOG, styleById } from './catalog/styles.js';
 import { displayText, quotedValue } from './display-text.js';
 import { resolveOverlayScope, styleOverlays } from './style-overlays.js';
@@ -203,6 +203,7 @@ const renderButton = document.querySelector('#render');
 const cancelButton = document.querySelector('#cancel-render');
 const loadStatus = document.querySelector('#load-status');
 const loadStatusHolder = loadStatus.closest('.topbar-status');
+const reportLink = document.querySelector('#report-link');
 const renderStatus = document.querySelector('#render-status');
 const renderProgressRegion = document.querySelector('#render-progress-region');
 const renderProgress = document.querySelector('#render-progress');
@@ -1845,6 +1846,16 @@ function setLoadStatus(message, isError = false) {
   loadStatus.textContent = message;
   loadStatus.classList.toggle('error', isError);
   if (loadStatusHolder) loadStatusHolder.dataset.full = message ?? '';
+  showReportLink();
+}
+
+
+// The Feedback form, offered beside the status line while either status line reports a failure.
+// It takes room from the line, so the line is measured after it is shown or hidden.
+function showReportLink() {
+  if (reportLink) {
+    reportLink.hidden = !loadStatus.classList.contains('error') && !renderStatus.classList.contains('error');
+  }
   measureLoadStatus();
 }
 
@@ -1869,6 +1880,7 @@ function setRenderStatus(stage, message, isError = false) {
   traceRefusalShown = stage === 'Not traced';
   renderStatus.textContent = message && message !== stage ? `${stage} — ${message}` : stage;
   renderStatus.classList.toggle('error', isError);
+  showReportLink();
 }
 
 
@@ -9217,7 +9229,7 @@ if (appVersionBadge) {
   appVersionBadge.title = APP_SIGNATURE;
 }
 // The two forms record which release a report or a render came from.
-for (const link of document.querySelectorAll('#feedback-link, #submit-link')) {
+for (const link of document.querySelectorAll('#feedback-link, #submit-link, #report-link')) {
   const url = new URL(link.href);
   url.searchParams.set('v', APP_VERSION);
   link.href = url.href;
@@ -9489,9 +9501,17 @@ const studioEntry = !SCAFFOLDING_PARAMETERS.some((name) => entryQuery.has(name))
 const shareFragment = studioEntry && window.top === window && isShareFragment(window.location.hash)
   ? window.location.hash
   : undefined;
-if (shareFragment) {
+// A phone goes to the website, except with a share link, which it keeps to send to a computer.
+// Only from the root: a host answering /home/ with the app (a dev server, a copy without the
+// website) would otherwise send it round for ever.
+const smallDevice = studioEntry && isSmallDevice(window);
+if (shareFragment && smallDevice) {
+  openingScreen.noteShareLink();
+} else if (shareFragment) {
   window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
   void openShareLink(shareFragment);
+} else if (smallDevice && window.location.pathname === '/') {
+  window.location.replace('/home/');
 } else if (studioEntry) {
   openingScreen.show();
 }

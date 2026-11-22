@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you used FoldRay for your protein visualisation, consider citing it as below."
+title: FoldRay
+type: software
+version: 0.1.0
+date-released: 2026-11-05
+# This release's DOI: Zenodo mints one per GitHub release. 10.5281/zenodo.24447363 names every release.
+doi: 10.5281/zenodo.24447364
+authors:
+  - family-names: Stetina
+    given-names: Max
+license: MIT
+url: "https://www.foldray.org"
+repository-code: "https://github.com/stetinam/foldray"
+abstract: "A browser-based app that aims to make beautiful protein structure visualisation quick and easy."
+keywords:
+  - protein structure
+  - molecular visualisation
+  - path tracing
+  - WebGPU
