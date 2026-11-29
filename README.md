@@ -69,7 +69,7 @@ credited in `docs/attributions.md` and on the website's
 [Licence & Attributions](https://www.foldray.org/home/#licence) page. Some files here are that work:
 the environment maps in `public/assets/env/` (CC0), the Filmic tables in `public/assets/luts/` (Troy
 Sobotka), and a few shader functions adapted from Cycles, three.js and Filament, noted in their
-comments.
+comments. FoldRay integrates [Mol\*](https://github.com/molstar/molstar) for preview.
 
 The FoldRay logo and the example pictures in `docs/examples/` are not covered by the MIT licence,
 © 2026 Max Stetina.
