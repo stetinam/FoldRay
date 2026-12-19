@@ -21,18 +21,25 @@
       The link preview. No preview fetcher sends a share link's fragment, so every link to this page
       shows this one card, which is the website's.
     -->
-    <meta name="description" content="Stunning protein visualisations made easy, in your browser." />
+    <meta name="description" content="Stunning protein visualisations made easy, in your browser. Load a PDB or AlphaFold structure, pick a style and download a ray-traced render. Free, open source." />
     <link rel="canonical" href="https://www.foldray.org/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FoldRay" />
     <meta property="og:title" content="FoldRay" />
-    <meta property="og:description" content="Stunning protein visualisations made easy, in your browser." />
+    <meta property="og:description" content="Stunning protein visualisations made easy, in your browser. Load a PDB or AlphaFold structure, pick a style and download a ray-traced render. Free, open source." />
     <meta property="og:url" content="https://www.foldray.org/" />
     <meta property="og:image" content="https://www.foldray.org/home/img/card.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The FoldRay wordmark beside thirteen ray-traced protein structures at one scale" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      The search result's thumbnail. Search engines pass over the card, which is wide and carries
+      a wordmark; this is one render, square and opaque. A data block: it never runs, so the
+      policy's script-src does not apply to it.
+    -->
+    <meta name="robots" content="max-image-preview:large" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://www.foldray.org/","name":"FoldRay","primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://www.foldray.org/home/img/search-thumb.jpg","width":1200,"height":1200}}</script>
     <link rel="icon" type="image/png" sizes="16x16" href="/src/opening/icon-16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/src/opening/icon-32.png" />
     <link rel="apple-touch-icon" href="/src/opening/icon-180.png" />
@@ -42,7 +49,7 @@
       in is what stops it being loaded twice.
     -->
     <link rel="stylesheet" href="/styles.css" />
-    <title>FoldRay</title>
+    <title>FoldRay: easy but stunning protein visualisations in a browser</title>
   </head>
   <body>
     <div class="app-shell">

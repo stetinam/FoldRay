@@ -50,6 +50,13 @@ If you used [FoldRay](https://www.foldray.org) for your protein visualisation, c
 Stetina, M. (2026). FoldRay (Version 0.1.0) [Computer software]. https://www.foldray.org. https://doi.org/10.5281/zenodo.24447364
 ```
 
+For a slide or a poster, you can add this image instead:
+
+<a href="https://www.foldray.org/home/img/made-with-foldray.png"><img src="https://www.foldray.org/home/img/made-with-foldray.png" alt="Made with foldray.org" height="48"></a>
+
+[Download it](https://www.foldray.org/home/img/made-with-foldray.png) (PNG, transparent background), or use Copy image in the
+[website's Cite section](https://www.foldray.org/home/#cite).
+
 ## Disclaimer
 
 FoldRay is in beta (version 0.1.0), so there may be bugs.

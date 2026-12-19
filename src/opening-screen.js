@@ -169,6 +169,8 @@ export function initOpeningScreen({
   const smallScreen = el('div', 'opening-screen opening-screen-small');
   smallScreen.id = 'opening-screen-small';
   smallScreen.hidden = true;
+  // A search engine renders in a small window, where this notice would become the site's summary.
+  smallScreen.setAttribute('data-nosnippet', '');
   const smallScreenPanel = el('div', 'opening-screen-panel opening-screen-small-panel');
   smallScreenPanel.append(
     el('h2', 'opening-screen-heading', 'This app needs a bigger tab or screen'),
